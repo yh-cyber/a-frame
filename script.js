@@ -13,3 +13,16 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
+
+// Room Boundary Component
+AFRAME.registerComponent("room-boundary", {
+  tick: function () {
+    const pos = this.el.object3D.position;
+
+    // Left / Right
+    pos.x = Math.max(-5.9, Math.min(5.9, pos.x));
+
+    // Front / Back
+    pos.z = Math.max(-5.9, Math.min(5.9, pos.z));
+  }
+});

@@ -13,59 +13,76 @@
     <a-scene antialias="true"> <!--Edge smoothing-->
 
     <a-assets>
+        <img id="wall" src="assets/cyberwall.webp"/>
 	</a-assets>
       
     <!-- Sky & Plane -->
-        <a-entity environment="preset: forest; groundColor: #445; playArea: 10;"></a-entity>
-
+        <a-entity environment="preset: forest; ground:None"></a-entity>
+    
+    <!-- Ground -->
+        <a-plane
+            static-body
+            position="0 0 0"
+            rotation="-90 0 0"
+            width="12"
+            height="12"
+            material="color: #181c25; roughness: 0.2;">
+        </a-plane>
+        
     <!-- Room Walls -->
         <a-box
+            static-body
             position="0 2 -6"
             width="12"
             height="4"
             depth="0.2"
-            color="#202733">
+            material="src: #wall;">
         </a-box>
 
         <a-box
+            static-body
             position="-6 2 0"
             width="0.2"
             height="4"
             depth="12"
-            color="#202733">
+            material="src: #wall;">
         </a-box>
 
         <a-box
+            static-body
             position="6 2 0"
             width="0.2"
             height="4"
             depth="12"
-            color="#202733">
+            material="src: #wall; ">
+        </a-box>
+        
+        <a-box
+            static-body
+            position="0 2 6"
+            width="12"
+            height="4"
+            depth="0.2"
+            material="src: #wall;">
         </a-box>
     
     <!-- Ceiling-->
         <a-plane
+            static-body
             position="0 4 0"
             rotation="90 0 0"
             width="12"
             height="12"
-            color="#181c25">
+            material="color: #181c25; roughness: 0.5;">
         </a-plane>
-    
+
     <!-- Lighting -->
         <a-light
             type="ambient"
             intensity="0.5"
             color="#ffffff">
         </a-light>
-    
-    <!--Lightbulb-->
-        <a-light
-            type="point"
-            position="0 3.5 0"
-            intensity="1.5">
-        </a-light>
-    
+
     <!-- Laser + Pointer -->
         <a-sphere
             position="-5.9 1.5 -4"
@@ -112,10 +129,12 @@
             color="red">
         </a-sphere>
     
-    <!--Game POV -->
-        <a-camera position="-4 2 5">
-            <a-cursor></a-cursor>
-        </a-camera>
+    <!--Game Person -->
+        <a-entity id="player" position="-3 0 5">
+            <a-camera position="0 1.6 0" room-boundary>
+                <a-cursor color="black"></a-cursor>
+            </a-camera>
+        </a-entity>
 
     
     </a-scene>
