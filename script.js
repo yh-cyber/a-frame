@@ -20,9 +20,9 @@ AFRAME.registerComponent("room-boundary", {
     const pos = this.el.object3D.position;
 
     // Left / Right
-    pos.x = Math.max(-5.9, Math.min(5.9, pos.x));
+    pos.x = Math.max(-5.5, Math.min(5.5, pos.x));
 
     // Front / Back
-    pos.z = Math.max(-5.9, Math.min(5.9, pos.z));
+    pos.z = Math.max(-5.5, Math.min(5.5, pos.z));
   }
 });

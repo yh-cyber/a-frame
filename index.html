@@ -16,7 +16,7 @@
         <img id="wall" src="assets/cyberwall.webp"/>
 	</a-assets>
       
-    <!-- Sky & Plane -->
+    <!-- Environment outside room -->
         <a-entity environment="preset: forest; ground:None"></a-entity>
     
     <!-- Ground -->
@@ -130,8 +130,8 @@
         </a-sphere>
     
     <!--Game Person -->
-        <a-entity id="player" position="-3 0 5">
-            <a-camera position="0 1.6 0" room-boundary>
+        <a-entity id="player" position="-3 0 5" room-boundary wasd-controls look-controls>
+            <a-camera position="0 1.6 0" wasd-controls="enabled: false" look-controls="enabled: false">
                 <a-cursor color="black"></a-cursor>
             </a-camera>
         </a-entity>
