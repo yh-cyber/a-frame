@@ -66,7 +66,7 @@
             intensity="1.5">
         </a-light>
     
-    <!-- Laser-->
+    <!-- Laser + Pointer -->
         <a-sphere
             position="-5.9 1.5 -4"
             radius="0.15"
@@ -74,8 +74,8 @@
         </a-sphere>
 
         <a-box
-            position="-1 1.5 -4"
-            width="10"
+            position="-2 1.5 -4"
+            width="8"
             height="0.03"
             depth="0.03"
             material="
@@ -87,10 +87,10 @@
     <!--Mirror-->
         <a-box
             class="mirror"
-            position="-1 1.5 -2"
+            position="2 1.5 -4"
             width="0.1"
             height="1"
-            rotation="0 45 0"
+            rotation="0 -45 0"
             depth="0.5"
             color="#c0c0c0">
         </a-box>
@@ -113,10 +113,9 @@
         </a-sphere>
     
     <!--Game POV -->
-        <a-camera position="0 1.6 4">
+        <a-camera position="-4 2 5">
             <a-cursor></a-cursor>
         </a-camera>
-
 
     
     </a-scene>
