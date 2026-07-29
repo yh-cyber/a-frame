@@ -23,6 +23,6 @@ AFRAME.registerComponent("room-boundary", {
     pos.x = Math.max(-5.5, Math.min(5.5, pos.x));
 
     // Front / Back
-    pos.z = Math.max(-5.5, Math.min(5.5, pos.z));
+    pos.z = Math.max(-5.4, Math.min(5.5, pos.z));
   }
 });
