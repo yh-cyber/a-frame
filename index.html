@@ -16,12 +16,7 @@
 	</a-assets>
       
     <!-- Sky & Plane -->
-        <a-entity environment="preset: forest; groundColor: #445; playArea: 10;></a-entity>
-
-      	<a-sky 
-            color = "#FFFFFF"
-            material = "src: #sky">
-	    </a-sky>
+        <a-entity environment="preset: forest; groundColor: #445; playArea: 10;"></a-entity>
 
     <!-- Room Walls -->
         <a-box
@@ -91,10 +86,21 @@
 
     <!--Mirror-->
         <a-box
-            id="mirror"
-            position="-1 0.8 -2"
+            class="mirror"
+            position="-1 1.5 -2"
             width="0.1"
             height="1"
+            rotation="0 45 0"
+            depth="0.5"
+            color="#c0c0c0">
+        </a-box>
+
+        <a-box
+            class="mirror"
+            position="2 1.5 3"
+            width="0.1"
+            height="1"
+            rotation="0 -45 0"
             depth="0.5"
             color="#c0c0c0">
         </a-box>
@@ -103,10 +109,10 @@
         <a-sphere
             position="5.85 1.5 4"
             radius="0.18"
-            color="green">
+            color="red">
         </a-sphere>
     
-    <!--Game POV-->
+    <!--Game POV -->
         <a-camera position="0 1.6 4">
             <a-cursor></a-cursor>
         </a-camera>
@@ -114,6 +120,7 @@
 
     
     </a-scene>
+    <script src="script.js"></script>
 
   </body>
 </html>
