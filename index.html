@@ -84,26 +84,20 @@
             color="#ffffff">
         </a-light>
 
-    <!-- Laser + Pointer -->
+    <!-- Pointer -->
         <a-sphere
+            id="emitter"
             position="-5.9 1.5 -4"
             radius="0.15"
             color="red">
         </a-sphere>
-
-        <a-box
-            position="-2 1.5 -4"
-            width="8"
-            height="0.03"
-            depth="0.03"
-            material="
-                color: red;
-                emissive: red;
-                emissiveIntensity: 2;">
-        </a-box>
+    
+    <!-- Laser -->
+        <a-entity id="laser-container"></a-entity>
 
     <!--Mirror-->
         <a-box
+            id="mirror1"
             class="mirror"
             position="2 1.5 -4"
             width="0.1"
@@ -114,6 +108,7 @@
         </a-box>
 
         <a-box
+            id="mirror2"
             class="mirror"
             position="2 1.5 3"
             width="0.1"
