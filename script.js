@@ -12,25 +12,8 @@ AFRAME.registerComponent("room-boundary", {
 });
 
 
-// Mirror Rotation
-document.addEventListener("DOMContentLoaded", () => {
-    const mirrors = document.querySelectorAll(".mirror");
 
-    mirrors.forEach((mirror) => {
-        mirror.addEventListener("click", () => {
-            const rotation = mirror.getAttribute("rotation");
-            mirror.setAttribute("rotation", {
-                x: rotation.x,
-                y: rotation.y + 45,
-                z: rotation.z
-            });
-            updateLaser();
-        });
-    });
-});
-
-
-// Laser
+// Laser Helpers
 
 function createLaser(start, end) {
     const beam = document.createElement("a-entity");
@@ -55,7 +38,6 @@ function getReflection(rotationY) {
     }
 }
 
-
 function updateLaser() {
 
     const emitter = document.querySelector("#emitter");
@@ -65,14 +47,14 @@ function updateLaser() {
     // Remove old beams
     container.innerHTML = "";
 
-    // ----- First Beam -----
+    // First Beam 
     const start = emitter.getAttribute("position");
     const hitPoint = mirror1.getAttribute("position");
 
     const firstBeam = createLaser(start, hitPoint);
     container.appendChild(firstBeam);
 
-    // ----- Reflection -----
+    // Reflection Beam
     const rotation = mirror1.getAttribute("rotation");
     const direction = getReflection(rotation.y);
 
@@ -88,9 +70,32 @@ function updateLaser() {
 }
 
 
-// Draw first laser
+// Wait for A-Frame scene
 const scene = document.querySelector("a-scene");
 
 scene.addEventListener("loaded", () => {
+
+    // Mirror
+    const mirrors = document.querySelectorAll(".mirror");
+
+    mirrors.forEach((mirror) => {
+
+        mirror.addEventListener("click", () => {
+
+            const rotation = mirror.getAttribute("rotation");
+
+            mirror.setAttribute("rotation", {
+                x: rotation.x,
+                y: rotation.y + 45,
+                z: rotation.z
+            });
+
+            updateLaser();
+
+        });
+
+    });
+
     updateLaser();
+
 });
