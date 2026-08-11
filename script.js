@@ -64,14 +64,16 @@ function getReflection(rotationY) {
 
 
 function updateLaser() {
-
     const emitter = document.querySelector("#emitter");
-    const mirror1 = document.querySelector("#mirror1");
+    const mirrors = document.querySelectorAll(".mirror");
     const container = document.querySelector("#laser-container");
+
+    const mirror1 = mirrors[0];
 
     // Remove old beams
     container.innerHTML = "";
 
+    // --- MIRROR 1 ---
     // First Beam 
     const start = emitter.getAttribute("position");
     const hitPoint = mirror1.getAttribute("position");
@@ -79,27 +81,120 @@ function updateLaser() {
     const firstBeam = createLaser(start, hitPoint);
     container.appendChild(firstBeam);
 
-    // Reflection Beam
-    const rotation = mirror1.getAttribute("rotation");
-    const direction = getReflection(rotation.y);
+    // Reflection Beam, Mirror 1
+    const rotation1 = mirror1.getAttribute("rotation");
+    const direction1 = getReflection(rotation1.y);
 
     // Debug 
     console.log(
-        "Mirror angle:", rotation.y,
-        "Laser direction:", direction
+        "Mirror angle:", rotation1.y,
+        "Laser direction:", direction1
     );
 
-    const secondEnd = {
-        x: hitPoint.x + direction.x*10,
-        y: hitPoint.y,
-        z: hitPoint.z + direction.z*10
-    };
+    
+    // --- MIRROR 2 ---
+    const mirror2 = mirrors[1];
 
-    const secondBeam = createLaser(hitPoint, secondEnd);
-    container.appendChild(secondBeam);
+    if (isInLaserPath(hitPoint, direction1, mirror2)) {
 
+        console.log("Mirror 2 is in the laser path!");
+
+        const mirror2Position = mirror2.getAttribute("position");
+
+        // Mirror 1 to Mirror 2
+        const secondBeam = createLaser(
+            hitPoint,
+            mirror2Position
+        );
+        container.appendChild(secondBeam);
+
+
+        // Mirror 2 Reflection
+        const rotation2 = mirror2.getAttribute("rotation");
+        const direction2 = getReflection(rotation2.y);
+
+        //Debug
+        console.log(
+            "Mirror 2 angle:",
+            rotation2.y,
+            "direction:",
+            direction2
+        );
+
+        const thirdEnd = {
+            x: mirror2Position.x + direction2.x * 10,
+            y: mirror2Position.y,
+            z: mirror2Position.z + direction2.z * 10
+        };
+
+        const thirdBeam = createLaser(
+            mirror2Position,
+            thirdEnd
+        );
+
+        console.log("Third beam end:", thirdEnd);
+
+        container.appendChild(thirdBeam);
+
+
+    } else {
+
+        // Mirror 2 was not hit
+        const secondEnd = {
+            x: hitPoint.x + direction1.x * 10,
+            y: hitPoint.y,
+            z: hitPoint.z + direction1.z * 10
+        };
+
+        const secondBeam = createLaser(
+            hitPoint,
+            secondEnd
+        );
+
+        container.appendChild(secondBeam);
+    }
 }
 
+
+// Hits Mirror?
+function isInLaserPath(start, direction, mirror) {
+
+    const position = mirror.getAttribute("position");
+
+    // Laser moving along X
+    if (direction.x !== 0) {
+
+        // Is mirror on the same Z line?
+        if (Math.abs(position.z - start.z) > 0.1) {
+            return false;
+        }
+
+        // Is mirror in front of the laser?
+        if ((position.x - start.x) * direction.x <= 0) {
+            return false;
+        }
+
+        return true;
+    }
+
+    // Laser moving along Z
+    if (direction.z !== 0) {
+
+        // Is mirror on the same X line?
+        if (Math.abs(position.x - start.x) > 0.1) {
+            return false;
+        }
+
+        // Is mirror in front of the laser?
+        if ((position.z - start.z) * direction.z <= 0) {
+            return false;
+        }
+
+        return true;
+    }
+
+    return false;
+}
 
 
 // Wait for A-Frame scene
@@ -131,6 +226,3 @@ scene.addEventListener("loaded", () => {
     updateLaser();
 
 });
-
-
-
