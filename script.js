@@ -14,7 +14,6 @@ AFRAME.registerComponent("room-boundary", {
 
 
 // Laser Helpers
-
 function createLaser(start, end) {
     const beam = document.createElement("a-entity");
 
@@ -62,7 +61,6 @@ function getReflection(rotationY) {
             return { x: 1, z: 0 };
     }
 }
-
 
 
 function updateLaser() {
