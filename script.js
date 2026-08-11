@@ -63,50 +63,6 @@ function getReflection(rotationY) {
     }
 }
 
-function findLaserHit(start, direction) {
-
-    const raycaster = new THREE.Raycaster();
-
-    const origin = new THREE.Vector3(
-        start.x,
-        start.y,
-        start.z
-    );
-
-    const dir = new THREE.Vector3(
-        direction.x,
-        direction.y,
-        direction.z
-    );
-
-    dir.normalize();
-
-    raycaster.set(origin, dir);
-
-    const objects = [];
-
-    // Get all walls and mirrors
-    document.querySelectorAll(".wall, .mirror").forEach((object) => {
-
-        objects.push(object.object3D);
-
-    });
-
-    const intersections = raycaster.intersectObjects(objects, true);
-
-    if (intersections.length > 0) {
-
-        return intersections[0].point;
-
-    }
-
-    // Nothing was hit
-    return new THREE.Vector3(
-        start.x + direction.x * 20,
-        start.y + direction.y * 20,
-        start.z + direction.z * 20
-    );
-}
 
 
 function updateLaser() {
@@ -115,55 +71,37 @@ function updateLaser() {
     const mirror1 = document.querySelector("#mirror1");
     const container = document.querySelector("#laser-container");
 
-    // Remove old laser
+    // Remove old beams
     container.innerHTML = "";
 
-    // --------------------------------
-    // FIRST BEAM
-    // --------------------------------
-
+    // First Beam 
     const start = emitter.getAttribute("position");
-    const mirrorPosition = mirror1.getAttribute("position");
+    const hitPoint = mirror1.getAttribute("position");
 
-    const firstBeam = createLaser(
-        start,
-        mirrorPosition
-    );
-
+    const firstBeam = createLaser(start, hitPoint);
     container.appendChild(firstBeam);
 
-
-    // --------------------------------
-    // REFLECTION
-    // --------------------------------
-
+    // Reflection Beam
     const rotation = mirror1.getAttribute("rotation");
-
     const direction = getReflection(rotation.y);
 
-
-    // --------------------------------
-    // FIND WHAT THE REFLECTED LASER HITS
-    // --------------------------------
-
-    const hitPoint = findLaserHit(
-        mirrorPosition,
-        direction
+    // Debug 
+    console.log(
+        "Mirror angle:", rotation.y,
+        "Laser direction:", direction
     );
 
+    const secondEnd = {
+        x: hitPoint.x + direction.x*10,
+        y: hitPoint.y,
+        z: hitPoint.z + direction.z*10
+    };
 
-    // --------------------------------
-    // SECOND BEAM
-    // --------------------------------
-
-    const secondBeam = createLaser(
-        mirrorPosition,
-        hitPoint
-    );
-
+    const secondBeam = createLaser(hitPoint, secondEnd);
     container.appendChild(secondBeam);
 
 }
+
 
 
 // Wait for A-Frame scene
@@ -198,8 +136,3 @@ scene.addEventListener("loaded", () => {
 
 
 
-// Debug 
-console.log(
-    "Mirror angle:", rotation.y,
-    "Laser direction:", direction
-);
